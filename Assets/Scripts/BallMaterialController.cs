@@ -18,6 +18,8 @@ public class BallMaterialController : MonoBehaviour
     [SerializeField] private Material stoneMaterial;
     [SerializeField] private Material diamondMaterial;
 
+    [SerializeField] private Material seeThroughMaterial;
+
     [Header("Mass")]
     [SerializeField] private float regularMass = 1f;
     [SerializeField] private float stoneMass = 3f;
@@ -169,6 +171,10 @@ public class BallMaterialController : MonoBehaviour
                 //player.speed = stoneSpeed;
                 player.shootForce = stoneJump;
                 player.shootCooldown = stoneCD;
+                
+                Color stoneColor = stoneMaterial.color;
+                stoneColor.a = .35f;
+                seeThroughMaterial.color = stoneColor;
                 break;
 
             case BallMaterialType.Diamond:
@@ -177,6 +183,9 @@ public class BallMaterialController : MonoBehaviour
                 //player.speed = diamondSpeed;
                 player.shootForce = diamondJump;
                 player.shootCooldown = diamondCD;
+                Color dColor = diamondMaterial.color;
+                dColor.a = .35f;
+                seeThroughMaterial.color = dColor;
                 break;
 
             default:
@@ -185,6 +194,9 @@ public class BallMaterialController : MonoBehaviour
                 //player.speed = regularSpeed;
                 player.shootForce = regularJump;
                 player.shootCooldown = regularCD;
+                Color regColor = regularMaterial.color;
+                regColor.a = .35f;
+                seeThroughMaterial.color = regColor;
                 break;
         }
     }
