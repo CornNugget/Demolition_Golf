@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 391709912734571823}
   - component: {fileID: 8583262192939768306}
   - component: {fileID: 1422556676733733960}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   - component: {fileID: 2240054163432400046}
   - component: {fileID: 3286250707228647096}
   - component: {fileID: 8227246795622954785}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -255,6 +255,7 @@ MonoBehaviour:
   shootForce: 5
   shootCooldown: 3
   cooldownUI: {fileID: 0}
+  scaleSpeed: 1
   mouseSensitivityX: 50
   mouseSensitivityY: 50
   keySensitivityX: 0.7
@@ -299,6 +300,7 @@ MonoBehaviour:
   regularMaterial: {fileID: 2100000, guid: a815bb2f174f4d5409431e7687be0bea, type: 2}
   stoneMaterial: {fileID: 2100000, guid: 4e2ad6800e8ab5b48a86c40b7105e81a, type: 2}
   diamondMaterial: {fileID: 2100000, guid: fb6e35ef81b284b4ebcb6d67da4a98fc, type: 2}
+  seeThroughMaterial: {fileID: 2100000, guid: 31707fedf22807c45b4e955b1ba9a15a, type: 2}
   regularMass: 1
   stoneMass: 3
   diamondMass: 5
@@ -328,7 +330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b50f52273902e5449f3bf05ee955299, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallLevelSystem
-  xpPerLevel: 50
+  xpPerLevel: 40
   maxLevel: 3
   stoneUnlockLevel: 2
   diamondUnlockLevel: 3
@@ -509,6 +511,10 @@ PrefabInstance:
     - target: {fileID: 3149024654687472794, guid: 4ad259572abb5814fb98ace03f0d322a, type: 3}
       propertyPath: m_Name
       value: Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 3149024654687472794, guid: 4ad259572abb5814fb98ace03f0d322a, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
