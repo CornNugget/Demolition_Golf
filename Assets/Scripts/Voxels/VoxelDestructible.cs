@@ -371,6 +371,9 @@ public class VoxelDestructible : MonoBehaviour
         Carve(hitPoint + incoming.normalized * radius * 0.5f, radius, hitPoint, incoming);
         if (grid.SolidCount == before) return;
 
+        // Once it's broken open the camera stops treating it as a wall, so it doesn't keep pushing the camera around.
+        MoveToVoxelLayer(gameObject);
+
         BreakOffLoosePieces(incoming);
 
         if (grid.SolidCount < startCount * crumbleBelow) Crumble(incoming);
@@ -531,10 +534,7 @@ public class VoxelDestructible : MonoBehaviour
         }
 
         var chunk = new GameObject(name + " Chunk");
-        // Loose chunks go on the Voxel layer, which the camera ignores so they don't keep pushing it around.
-        // Standing objects keep their own layer and block the camera like walls, so it can't get inside a box
-        int voxelLayer = LayerMask.NameToLayer("Voxel");
-        chunk.layer = voxelLayer >= 0 ? voxelLayer : gameObject.layer;
+        MoveToVoxelLayer(chunk);  // Move chunk to voxel layer to prevent camera collision
         chunk.transform.SetParent(transform.parent, false);
         chunk.transform.SetPositionAndRotation(transform.position, transform.rotation);
 
@@ -560,6 +560,14 @@ public class VoxelDestructible : MonoBehaviour
         body.linearVelocity = (isChunk && own != null ? own.linearVelocity : Vector3.zero) + incoming * 0.25f;
 
         Destroy(chunk, debrisLifetime);
+    }
+
+    // Puts the object and its children on the Voxel layer, which hides objects with the camera instead of pushing the camera away from it
+    private static void MoveToVoxelLayer(GameObject target)
+    {
+        int voxelLayer = LayerMask.NameToLayer("Voxel");
+        if (voxelLayer < 0 || target.layer == voxelLayer) return;
+        foreach (Transform part in target.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = voxelLayer;
     }
 
     private void Crumble(Vector3 incoming)
