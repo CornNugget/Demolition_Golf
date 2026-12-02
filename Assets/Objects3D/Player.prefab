@@ -307,9 +307,9 @@ MonoBehaviour:
   regularSpeed: 5
   stoneSpeed: 4
   diamondSpeed: 3.5
-  regularCD: 2
-  stoneCD: 1.7
-  diamondCD: 1.5
+  regularCD: 1
+  stoneCD: 0.7
+  diamondCD: 0.5
   regularJump: 20
   stoneJump: 15
   diamondJump: 10
