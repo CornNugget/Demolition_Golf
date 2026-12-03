@@ -115,31 +115,31 @@ public class PlayerController : MonoBehaviour
         //{
         //    tester = false;
         //}
-        if (currentCooldown > 0f) {
-            currentCooldown = Mathf.Max(0, currentCooldown - Time.deltaTime);
-            cooldownUI.fillAmount = currentCooldown/shootCooldown;
-        }
-        else{
+        //if (currentCooldown > 0f) {
+        //    currentCooldown = Mathf.Max(0, currentCooldown - Time.deltaTime);
+        //    cooldownUI.fillAmount = currentCooldown/shootCooldown;
+        //}
+        //else{
             // When left click is pressed, switch aiming mode and wait for mouse to be released
             if (Input.GetMouseButtonDown(0)) //|| Input.GetKeyDown(KeyCode.Space))
             {
 
-                // When pressed in aiming mode, set shoot to true
-                //if (aiming)
-                //{
-                //    shoot = true;
-                //}
+            // When pressed in aiming mode, set shoot to true
+                if (aiming)
+                {
+                    shoot = true;
+                }
 
-                //aiming = !aiming;
-                aiming = true;
+                aiming = !aiming;
+            //aiming = true;
             }
-            if (Input.GetMouseButtonUp(0) && aiming)
-            {
-                shoot = true;
-                aiming = false;
-                currentCooldown = shootCooldown;
-                cooldownUI.fillAmount = 1;
-            }
+            //if (Input.GetMouseButtonUp(0) && aiming)
+            //{
+            //    shoot = true;
+            //    aiming = false;
+            //    currentCooldown = shootCooldown;
+            //    cooldownUI.fillAmount = 1;
+            //}
 
             if (aiming)
             {
@@ -166,7 +166,7 @@ public class PlayerController : MonoBehaviour
                     }
                 }
             }
-        }
+        //}
 
     }
 
