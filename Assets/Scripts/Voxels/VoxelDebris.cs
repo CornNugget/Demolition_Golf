@@ -50,10 +50,12 @@ public class VoxelDebris : MonoBehaviour
             piece.body = piece.cube.AddComponent<Rigidbody>();
             piece.body.mass = 0.05f;
         }
+        Vector3 tempVec3 = new Vector3(1.1f,1.1f,1.1f);
 
         piece.cube.transform.SetPositionAndRotation(position, rotation);
         piece.cube.transform.localScale = size;
         piece.cube.GetComponent<MeshRenderer>().sharedMaterial = material;
+        piece.cube.GetComponent<BoxCollider>().size = tempVec3;
         piece.cube.SetActive(true);
         piece.body.linearVelocity = velocity;
         piece.body.angularVelocity = Random.insideUnitSphere * 5f;
