@@ -40,8 +40,8 @@ public class LevelUpPopup : MonoBehaviour
 
     string GetMessage(int level)
     {
-        if (level == 2) return "Level 2!\nStone unlocked - Press 2";
-        if (level == 3) return "Level 3!\nDiamond unlocked - Press 3";
-        return "Level " + level + "!";
+        if (level == 2) return "XP Level 2!\nStone unlocked - Press 2 to equip";
+        if (level == 3) return "XP Level 3!\nDiamond unlocked - Press 3 to equip";
+        return "XP Level " + level + "!";
     }
 }

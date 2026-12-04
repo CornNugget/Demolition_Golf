@@ -6,10 +6,20 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private Button[] levelButtons;
     [SerializeField] private string[] levelScenes;
+    [SerializeField] private GameObject howToPlayModal;
 
     private void Start()
     {
         RefreshLevelButtons();
+    }
+
+    public void OpenHowToPlay()
+    {
+        if (howToPlayModal != null)
+        {
+            howToPlayModal.SetActive(true);
+            howToPlayModal.transform.SetAsLastSibling();
+        }
     }
 
     private void RefreshLevelButtons()

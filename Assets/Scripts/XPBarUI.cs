@@ -36,7 +36,7 @@ public class XPBarUI : MonoBehaviour
                 Image fillImage = xpSlider.fillRect.GetComponent<Image>();
                 if (fillImage != null)
                 {
-                    fillImage.type = Image.Type.Simple;
+                    fillImage.type = Image.Type.Sliced;
                 }
             }
         }
@@ -134,14 +134,7 @@ public class XPBarUI : MonoBehaviour
 
         if (levelText != null)
         {
-            if (levelSystem.IsMaxLevel == true)
-            {
-                levelText.text = "Level " + levelSystem.CurrentLevel + " (MAX)";
-            }
-            else
-            {
-                levelText.text = "Level " + levelSystem.CurrentLevel;
-            }
+            levelText.text = levelSystem.CurrentLevel.ToString();
         }
 
         if (xpText != null)

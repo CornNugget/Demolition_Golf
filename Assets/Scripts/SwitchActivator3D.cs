@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
 public class SwitchActivator3D : MonoBehaviour
 {
+    public event Action Activated;
+
     [SerializeField] private Renderer switchRenderer;
     [SerializeField] private GameObject coveringObstacle;
     [SerializeField] private bool showWhileCovered;
@@ -154,6 +157,7 @@ public class SwitchActivator3D : MonoBehaviour
 
         IsActivated = true;
         RefreshVisuals();
+        Activated?.Invoke();
         if (GameAnalytics.Instance != null) GameAnalytics.Instance.SwitchActivated(gameObject.name);
 
         Debug.Log(gameObject.name + " activated!", this);

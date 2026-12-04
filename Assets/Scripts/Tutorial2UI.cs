@@ -1,8 +1,11 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 public class Tutorial2UI : MonoBehaviour
 {
+    public event Action<int> SectionChanged;
+
     [Header("Tutorial Text")]
     [SerializeField] private TMP_Text objectiveText;
     [SerializeField] private TMP_Text instructionText;
@@ -69,7 +72,6 @@ public class Tutorial2UI : MonoBehaviour
 
     private void Update()
     {
-  
         RefreshInstruction();
     }
 
@@ -86,6 +88,7 @@ public class Tutorial2UI : MonoBehaviour
         }
 
         currentSection = sectionNumber;
+        SectionChanged?.Invoke(currentSection);
         RefreshInstruction();
 
         if (section1Panel != null)
