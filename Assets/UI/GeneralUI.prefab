@@ -2036,7 +2036,7 @@ PrefabInstance:
       objectReference: {fileID: 8697099680700353749}
     - target: {fileID: 4826944753449367924, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 6
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 4955604453220958598, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
       propertyPath: m_Pivot.x

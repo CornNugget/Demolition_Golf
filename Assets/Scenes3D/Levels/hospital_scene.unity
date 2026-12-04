@@ -394,7 +394,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -1430,7 +1429,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -2016,7 +2014,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -3827,7 +3824,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -4091,7 +4087,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -4285,7 +4280,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -4790,7 +4784,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -5125,7 +5118,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -5461,7 +5453,6 @@ MonoBehaviour:
   dryWallHealth: 2
   woodHealth: 3
   steelHealth: 15
-  heavyHitThreshold: 4
   glassXP: 5
   dryWallXP: 10
   woodXP: 25
@@ -5814,6 +5805,10 @@ PrefabInstance:
     - target: {fileID: 112604775078111004, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 314817244988379380, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 525488435317131831, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
       propertyPath: levelSystem
