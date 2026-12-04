@@ -1457,9 +1457,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelFailedPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 3946882037000692211, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8697099680700353749}
+    - target: {fileID: 3946882037000692211, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LevelSelect
+      objectReference: {fileID: 0}
     - target: {fileID: 4242377195953869838, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
       propertyPath: m_text
       value: Time's up
+      objectReference: {fileID: 0}
+    - target: {fileID: 4557137197653383132, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8697099680700353749}
+    - target: {fileID: 4557137197653383132, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 4557137197653383132, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LevelCompleteUI, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4673054987810347987, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
       propertyPath: m_Color.b
@@ -2034,10 +2054,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8697099680700353749}
-    - target: {fileID: 4826944753449367924, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 64
-      objectReference: {fileID: 0}
     - target: {fileID: 4955604453220958598, guid: 1483d1718b3967a4b96cef3d8be38dc6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
