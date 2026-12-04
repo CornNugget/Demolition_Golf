@@ -20,7 +20,6 @@ public class CompassUI : MonoBehaviour
     private SwitchManager3D switchManager;
     private SwitchManager3D[] sectionSwitchManagers;
     private TutorialUI tutorialUI;
-    private Tutorial2UI tutorial2UI;
     private TutorialSectionTrigger[] tutorialTriggers;
     private Tutorial2SectionTrigger[] tutorial2Triggers;
     private SwitchActivator3D[] tutorialSwitches;
@@ -30,10 +29,12 @@ public class CompassUI : MonoBehaviour
     private Vector3 arrowBaseScale;
     private float pulseTimeRemaining;
     private bool tutorialSectionComplete;
+    private int tutorial2Section = 1;
 
     private void Start()
     {
         FindLevelReferences();
+        EnsureStandardSwitchBarVisible();
         PrepareTutorialFeedback();
         SubscribeToLevelEvents();
         SetVisible(false);
@@ -95,11 +96,30 @@ public class CompassUI : MonoBehaviour
         sectionSwitchManagers =
             FindObjectsByType<SwitchManager3D>(FindObjectsSortMode.None);
         tutorialUI = FindFirstObjectByType<TutorialUI>();
-        tutorial2UI = FindFirstObjectByType<Tutorial2UI>();
         tutorialTriggers = FindObjectsByType<TutorialSectionTrigger>(FindObjectsSortMode.None);
-        tutorial2Triggers = FindObjectsByType<Tutorial2SectionTrigger>(FindObjectsSortMode.None);
+        tutorial2Triggers =
+            FindObjectsByType<Tutorial2SectionTrigger>(FindObjectsSortMode.None);
         tutorialSwitches =
             FindObjectsByType<SwitchActivator3D>(FindObjectsSortMode.None);
+    }
+
+    private void EnsureStandardSwitchBarVisible()
+    {
+        Tutorial2SectionTrigger tutorial2Section =
+            FindFirstObjectByType<Tutorial2SectionTrigger>();
+
+        if (tutorialUI != null || tutorial2Section != null)
+        {
+            return;
+        }
+
+        SwitchProgressUI switchBar =
+            FindFirstObjectByType<SwitchProgressUI>(FindObjectsInactive.Include);
+
+        if (switchBar != null)
+        {
+            switchBar.gameObject.SetActive(true);
+        }
     }
 
     private void PrepareTutorialFeedback()
@@ -151,10 +171,11 @@ public class CompassUI : MonoBehaviour
             tutorialUI.SectionChanged += HandleTutorialSectionChanged;
         }
 
-        if (tutorial2UI != null)
+        for (int i = 0; i < tutorial2Triggers.Length; i++)
         {
-            tutorial2UI.SectionChanged += HandleTutorialSectionChanged;
+            tutorial2Triggers[i].PlayerEntered += HandleTutorial2SectionEntered;
         }
+
     }
 
     private void UnsubscribeFromLevelEvents()
@@ -180,15 +201,19 @@ public class CompassUI : MonoBehaviour
             tutorialUI.SectionChanged -= HandleTutorialSectionChanged;
         }
 
-        if (tutorial2UI != null)
+        for (int i = 0; i < tutorial2Triggers.Length; i++)
         {
-            tutorial2UI.SectionChanged -= HandleTutorialSectionChanged;
+            if (tutorial2Triggers[i] != null)
+            {
+                tutorial2Triggers[i].PlayerEntered -= HandleTutorial2SectionEntered;
+            }
         }
+
     }
 
     private void HandleSwitchActivated()
     {
-        if (IsTutorial() == true)
+        if (tutorialUI != null)
         {
             pulseTimeRemaining = pulseDuration;
         }
@@ -199,6 +224,7 @@ public class CompassUI : MonoBehaviour
         if (IsTutorial() == true)
         {
             tutorialSectionComplete = true;
+            pulseTimeRemaining = pulseDuration;
         }
     }
 
@@ -210,9 +236,15 @@ public class CompassUI : MonoBehaviour
         SetGlow(false, 0f);
     }
 
+    private void HandleTutorial2SectionEntered(int sectionNumber)
+    {
+        tutorial2Section = sectionNumber;
+        HandleTutorialSectionChanged(sectionNumber);
+    }
+
     private bool IsTutorial()
     {
-        return tutorialUI != null || tutorial2UI != null;
+        return tutorialUI != null || tutorial2Triggers.Length > 0;
     }
 
     private void UpdateTutorialFeedback()
@@ -276,9 +308,9 @@ public class CompassUI : MonoBehaviour
             return FindTutorialTarget(tutorialUI.CurrentSection + 1);
         }
 
-        if (tutorial2UI != null && tutorial2UI.CurrentSection < 3)
+        if (tutorial2Triggers.Length > 0 && tutorial2Section < 3)
         {
-            return FindTutorial2Target(tutorial2UI.CurrentSection + 1);
+            return FindTutorial2Target(tutorial2Section + 1);
         }
 
         if (goal == null)

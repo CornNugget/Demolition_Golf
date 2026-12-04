@@ -14,7 +14,7 @@ public class TutorialUI : MonoBehaviour
     private float hintTimeRemaining;
     [TextArea(2, 4)]
     [SerializeField] private string section1Text =
-        "Move the mouse and left-click once to aim. Left-click again to shoot.";
+        "Move the mouse to aim. Click once to set your direction, then click again to shoot.";
 
     [TextArea(2, 4)]
     [SerializeField] private string section2Text =
@@ -22,7 +22,7 @@ public class TutorialUI : MonoBehaviour
 
     [TextArea(2, 4)]
     [SerializeField] private string section3Text =
-        "The top bar indicates the remaining switches to unlock the final gate.";
+        "The top-right hand corner indicates the remaining switches to unlock the exit. Follow the compass once all switches are activated.";
 
     private int currentSection = 0;
 
@@ -36,9 +36,6 @@ public class TutorialUI : MonoBehaviour
 
     private void Start()
     {
-        objectiveText.text =
-            "Objective: Unlock switches to open gates and exit";
-
         SwitchProgressUI topBarSwitches =
             FindFirstObjectByType<SwitchProgressUI>(FindObjectsInactive.Include);
 
