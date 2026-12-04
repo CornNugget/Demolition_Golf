@@ -327538,6 +327538,21 @@ MonoBehaviour:
           m_XAdvance: 0
           m_YAdvance: 0
       m_FeatureLookupFlags: -1474206881
+    - m_FirstAdjustmentRecord:
+        m_GlyphIndex: 2234
+        m_GlyphValueRecord:
+          m_XPlacement: 0
+          m_YPlacement: 0
+          m_XAdvance: 0.09
+          m_YAdvance: 0
+      m_SecondAdjustmentRecord:
+        m_GlyphIndex: 2112
+        m_GlyphValueRecord:
+          m_XPlacement: 0
+          m_YPlacement: 0
+          m_XAdvance: 0
+          m_YAdvance: 0
+      m_FeatureLookupFlags: 1890607967
     m_MarkToBaseAdjustmentRecords:
     - m_BaseGlyphID: 56
       m_BaseGlyphAnchorPoint:
