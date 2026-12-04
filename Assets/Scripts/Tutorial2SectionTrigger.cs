@@ -9,6 +9,14 @@ public class Tutorial2SectionTrigger : MonoBehaviour
     [Range(1, 3)]
     private int sectionNumber = 1;
 
+    public int SectionNumber
+    {
+        get
+        {
+            return sectionNumber;
+        }
+    }
+
     private void Awake()
     {
         BoxCollider triggerArea = GetComponent<BoxCollider>();

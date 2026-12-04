@@ -1,8 +1,11 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 public class TutorialUI : MonoBehaviour
 {
+    public event Action<int> SectionChanged;
+
     [SerializeField] private TMP_Text objectiveText;
     [SerializeField] private TMP_Text instructionText;
     [SerializeField] private GameObject switchPanel;
@@ -19,14 +22,33 @@ public class TutorialUI : MonoBehaviour
 
     [TextArea(2, 4)]
     [SerializeField] private string section3Text =
-        "This indicates the remaining switches to unlock the final gate. Try it yourself.";
+        "The top bar indicates the remaining switches to unlock the final gate.";
 
     private int currentSection = 0;
+
+    public int CurrentSection
+    {
+        get
+        {
+            return currentSection;
+        }
+    }
 
     private void Start()
     {
         objectiveText.text =
             "Objective: Unlock switches to open gates and exit";
+
+        SwitchProgressUI topBarSwitches =
+            FindFirstObjectByType<SwitchProgressUI>(FindObjectsInactive.Include);
+
+        if (topBarSwitches != null)
+        {
+            if (switchPanel != null && switchPanel != topBarSwitches.gameObject)
+                switchPanel.SetActive(false);
+
+            switchPanel = topBarSwitches.gameObject;
+        }
 
         if (switchPanel != null)
         {
@@ -73,6 +95,7 @@ public class TutorialUI : MonoBehaviour
         }
 
         currentSection = sectionNumber;
+        SectionChanged?.Invoke(currentSection);
 
         if (sectionNumber == 1)
         {
@@ -113,4 +136,5 @@ public class TutorialUI : MonoBehaviour
             }
         }
     }
+
 }

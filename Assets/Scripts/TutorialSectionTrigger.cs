@@ -8,6 +8,14 @@ public class TutorialSectionTrigger : MonoBehaviour
     [Range(2, 3)]
     [SerializeField] private int sectionNumber = 2;
 
+    public int SectionNumber
+    {
+        get
+        {
+            return sectionNumber;
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.attachedRigidbody == null)

@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.10980392, b: 0.1254902, a: 1}
+  m_Color: {r: 0.12452829, g: 0.12452829, b: 0.12452829, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1650,6 +1650,10 @@ PrefabInstance:
     - target: {fileID: 1749206073860731304, guid: ab0d3b45cdbf5bf4cb177351f1932de9, type: 3}
       propertyPath: m_Name
       value: PauseButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 1749206073860731304, guid: ab0d3b45cdbf5bf4cb177351f1932de9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6432225190105344442, guid: ab0d3b45cdbf5bf4cb177351f1932de9, type: 3}
       propertyPath: m_Pivot.x
