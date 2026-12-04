@@ -5339,8 +5339,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273119210716728907, guid: e23dc26bb6efc52449f71fea8cfdc200, type: 3}
       propertyPath: section3Text
-      value: "The top-right hand corner indicates the remaining switches to unlock
-        the exit. \nLook for the switches!"
+      value: The top-right hand corner indicates the remaining switches to unlock
+        the exit. Look for the switches!
       objectReference: {fileID: 0}
     - target: {fileID: 8315616012992218204, guid: e23dc26bb6efc52449f71fea8cfdc200, type: 3}
       propertyPath: m_Name
