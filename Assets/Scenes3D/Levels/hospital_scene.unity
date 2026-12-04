@@ -272,17 +272,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdd4185bb57584efa93fd2df2373a997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
---- !u!114 &910000000000000003 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533587232037888249, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
-  m_PrefabInstance: {fileID: 2113610341}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f57cce238b44eb78d845ee319d451d7, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LevelFailedUI
 --- !u!1 &59406744
 GameObject:
   m_ObjectHideFlags: 0
@@ -5877,6 +5866,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2520241766748927929, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 28696348}
+    - target: {fileID: 2520241766748927929, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 2520241766748927929, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LevelCompleteUI, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 2540192885190555633, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
       propertyPath: ballController
       value: 
@@ -6171,6 +6172,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4576007744785393914, guid: 0b84ad4c8cecbac40b4cb0a86cad914f, type: 3}
   m_PrefabInstance: {fileID: 573030679}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &910000000000000003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533587232037888249, guid: 6d51128adb975b74c8569f9bb8706029, type: 3}
+  m_PrefabInstance: {fileID: 2113610341}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f57cce238b44eb78d845ee319d451d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelFailedUI
 --- !u!1001 &1065587660989578428
 PrefabInstance:
   m_ObjectHideFlags: 0
